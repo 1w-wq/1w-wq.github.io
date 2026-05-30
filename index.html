@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的博客</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--color-bg:#000;--color-surface:#111;--color-text:#e0e0e0;--color-text-muted:#999;--color-primary:#00e676;--color-primary-hover:#00c853;--color-border:#2a2a2a;--max-width:720px;--radius:8px}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif;background:var(--color-bg);color:var(--color-text);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+.container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+a{color:var(--color-primary);text-decoration:none}
+a:hover{color:var(--color-primary-hover)}
+.site-header{background:rgba(0,0,0,0.9);border-bottom:1px solid var(--color-border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.site-header .container{display:flex;justify-content:space-between;align-items:center;height:60px}
+.site-title{font-size:1.25rem;font-weight:700;color:#00e676}
+.site-title:hover{color:#00c853}
+.site-nav{display:flex;gap:8px}
+.nav-link{padding:6px 14px;border-radius:var(--radius);font-size:.9rem;font-weight:500;color:var(--color-text-muted);transition:background .15s,color .15s}
+.nav-link:hover,.nav-link.active{background:var(--color-primary);color:#fff}
+.site-main{flex:1;padding-top:40px;padding-bottom:60px}
+.page{display:none}
+.page.active{display:block}
+.post-list{display:flex;flex-direction:column;gap:20px}
+.post-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:28px 30px;cursor:pointer;transition:box-shadow .2s,transform .15s}
+.post-card:hover{box-shadow:0 4px 16px rgba(0,230,118,0.08);transform:translateY(-2px)}
+.post-card-title{font-size:1.3rem;font-weight:600;margin-bottom:6px;color:var(--color-text)}
+.post-card-meta{font-size:.85rem;color:var(--color-text-muted);margin-bottom:12px}
+.post-card-meta span{margin-right:16px}
+.post-card-excerpt{color:var(--color-text-muted);font-size:.95rem;line-height:1.6}
+.post-card-tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;padding:2px 10px;font-size:.78rem;background:#0a2a1a;color:#00e676;border-radius:999px}
+.post-detail h1{font-size:1.8rem;margin-bottom:10px}
+.post-detail .post-card-meta{margin-bottom:24px}
+.post-detail .post-body{font-size:1rem;line-height:1.85}
+.post-body h2{font-size:1.35rem;margin:28px 0 10px}
+.post-body h3{font-size:1.15rem;margin:24px 0 8px}
+.post-body p{margin-bottom:14px}
+.post-body ul,.post-body ol{margin:0 0 14px 20px}
+.post-body li{margin-bottom:4px}
+.post-body code{background:#222;padding:1px 6px;border-radius:4px;font-size:.9em}
+.post-body pre{background:#1e293b;color:#e2e8f0;padding:16px 20px;border-radius:var(--radius);overflow-x:auto;margin-bottom:16px;line-height:1.6}
+.post-body pre code{background:none;padding:0;color:inherit}
+.post-body blockquote{border-left:3px solid var(--color-primary);padding-left:16px;color:var(--color-text-muted);margin:16px 0}
+.back-link{display:inline-block;margin-bottom:20px;font-size:.9rem;color:var(--color-text-muted)}
+.back-link::before{content:"← "}
+.about-content h1{font-size:1.6rem;margin-bottom:16px}
+.about-content p{color:var(--color-text-muted);margin-bottom:12px;max-width:560px}
+.about-links{margin-top:24px;display:flex;gap:16px}
+.about-links a{padding:8px 18px;border:1px solid var(--color-border);border-radius:var(--radius);font-size:.9rem;transition:background .15s,border-color .15s}
+.about-links a:hover{background:var(--color-surface);border-color:var(--color-primary)}
+.site-footer{background:var(--color-surface);border-top:1px solid var(--color-border);text-align:center;padding:24px 0;font-size:.85rem;color:var(--color-text-muted)}
+@media(max-width:600px){.site-header .container{height:52px}.site-title{font-size:1.1rem}.post-card{padding:20px 18px}.post-card-title{font-size:1.15rem}.post-detail h1{font-size:1.5rem}.site-main{padding-top:24px;padding-bottom:40px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<a href="#home" class="site-title" data-page="home">我的博客</a>
+<nav class="site-nav">
+<a href="#home" class="nav-link active" data-page="home">首页</a>
+<a href="#about" class="nav-link" data-page="about">关于</a>
+</nav>
+</div>
+</header>
+<main class="site-main container">
+<section id="home" class="page active"><div class="post-list" id="postList"></div></section>
+<section id="post" class="page"><article class="post-detail" id="postDetail"></article></section>
+<section id="about" class="page">
+<div class="about-content">
+<h1>关于我</h1>
+<p>你好，欢迎来到我的个人博客。</p>
+<p>这里记录了我的学习、思考和生活中的点滴。喜欢编程、阅读和探索新事物。</p>
+<p>希望通过文字与你分享我的所见所闻。</p>
+<div class="about-links">
+<a href="https://github.com" target="_blank">GitHub</a>
+<a href="mailto:example@email.com">Email</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><p>&copy; 2026 我的博客</p></div></footer>
+<script>
+const posts=[
+{id:1,title:"开始写博客了",date:"2026-05-20",author:"博主",tags:["随笔","生活"],excerpt:"这是我的第一篇博客文章。记录下这个开始，希望未来能持续输出有价值的内容。",body:`<p>一直想拥有一个自己的博客空间，今天终于动手搭建起来了。</p><p>这个博客使用了纯 HTML、CSS 和 JavaScript 构建，没有使用任何框架。简单、快速，也方便自己完全掌控。</p><h2>为什么要写博客</h2><p>写作是思考的延伸。通过把想法写下来，可以更清晰地梳理自己的思路。同时，分享知识也是一件很有意义的事情。</p><p>希望这里能成为我记录学习、思考和成长的地方。</p><h2>接下来的计划</h2><ul><li>保持每周至少一篇的更新频率</li><li>记录前端开发学习笔记</li><li>分享一些实用的代码片段</li><li>偶尔写写读书笔记和生活感悟</li></ul><p>那就这样开始吧！</p>`},
+{id:2,title:"JavaScript 中常用的数组方法",date:"2026-05-22",author:"博主",tags:["JavaScript","前端"],excerpt:"整理 JavaScript 中常用的一些数组方法，包括 map、filter、reduce 等的使用场景和示例。",body:`<p>JavaScript 提供了丰富的数组方法，熟练使用它们可以让代码更简洁、更易读。这篇文章整理了一些最常用的方法。</p><h2>map — 转换数组</h2><p><code>map</code> 方法会创建一个新数组，包含对原数组每个元素调用函数后的结果。</p><pre><code>const numbers = [1, 2, 3, 4];\nconst doubled = numbers.map(n => n * 2);\n// [2, 4, 6, 8]</code></pre><h2>filter — 筛选元素</h2><p><code>filter</code> 返回通过测试函数的所有元素组成的新数组。</p><pre><code>const numbers = [1, 2, 3, 4, 5, 6];\nconst evens = numbers.filter(n => n % 2 === 0);\n// [2, 4, 6]</code></pre><h2>reduce — 累积计算</h2><p><code>reduce</code> 将数组归约为单个值，功能非常强大。</p><pre><code>const numbers = [1, 2, 3, 4];\nconst sum = numbers.reduce((acc, n) => acc + n, 0);\n// 10</code></pre><h2>find — 查找第一个匹配项</h2><pre><code>const users = [{id:1,name:'Alice'},{id:2,name:'Bob'}];\nconst user = users.find(u => u.id === 2);\n// {id: 2, name: 'Bob'}</code></pre><h2>some / every — 条件判断</h2><p><code>some</code> 检查是否至少有一个元素满足条件，<code>every</code> 检查是否全部满足。</p><pre><code>[1, 3, 5].some(n => n % 2 === 0);  // false\n[2, 4, 6].every(n => n % 2 === 0);  // true</code></pre><h2>总结</h2><p>掌握这些数组方法后，大部分场景都不需要写 for 循环了。代码会更声明式，也更不容易出错。</p>`},
+{id:3,title:"使用 CSS Grid 构建响应式布局",date:"2026-05-25",author:"博主",tags:["CSS","前端","布局"],excerpt:"CSS Grid 是现代 Web 布局的强大工具。本文通过实际案例讲解 Grid 的核心概念和常用模式。",body:`<p>CSS Grid 是二维布局系统，可以同时控制行和列，非常适合构建复杂的页面布局。</p><h2>基本概念</h2><p>Grid 布局由容器（Grid Container）和项目（Grid Items）组成。在容器上设置 <code>display: grid</code> 即可启用。</p><h2>定义网格轨道</h2><pre><code>.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}</code></pre><p>上面的代码创建了一个三列等宽的网格，列间距为 16px。</p><h2>响应式布局</h2><p>使用 <code>auto-fit</code> 和 <code>minmax</code> 可以轻松实现无需媒体查询的响应式布局：</p><pre><code>.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\n  gap: 20px;\n}</code></pre><p>当容器宽度足够时，会自动放置更多列；空间不足时，列会自动折行。</p><h2>Grid Area — 命名区域</h2><p>通过命名区域可以直观地描述页面布局：</p><pre><code>.layout {\n  display: grid;\n  grid-template-areas:\n    "header header header"\n    "sidebar main  main"\n    "footer footer footer";\n  grid-template-columns: 200px 1fr 1fr;\n}</code></pre><h2>小结</h2><p>Grid 和 Flexbox 各有所长。简单来说：一维布局用 Flexbox，二维布局用 Grid。两者结合使用可以解决几乎所有布局需求。</p>`},
+{id:4,title:"Git 常用命令速查",date:"2026-05-27",author:"博主",tags:["Git","工具"],excerpt:"整理一份 Git 常用命令速查表，涵盖日常开发中最常用的操作场景。",body:`<p>Git 是日常开发中必不可少的工具。这里整理了一些高频使用的命令。</p><h2>基础操作</h2><pre><code>git init              # 初始化仓库\ngit clone &lt;url&gt;      # 克隆远程仓库\ngit status            # 查看工作区状态\ngit add .             # 暂存所有更改\ngit commit -m "msg"   # 提交更改</code></pre><h2>分支操作</h2><pre><code>git branch            # 列出本地分支\ngit branch -a         # 列出所有分支（含远程）\ngit checkout -b name  # 创建并切换到新分支\ngit switch name       # 切换到已有分支\ngit merge branch      # 合并指定分支到当前分支\ngit branch -d name    # 删除本地分支</code></pre><h2>远程操作</h2><pre><code>git push origin main      # 推送到远程\ngit pull origin main      # 拉取远程更新\ngit fetch origin          # 获取远程信息（不合并）\ngit remote -v             # 查看远程仓库地址</code></pre><h2>撤销与回退</h2><pre><code>git reset HEAD file    # 取消暂存文件\ngit checkout -- file   # 丢弃工作区更改\ngit reset --soft HEAD~1  # 撤销最近一次 commit（保留修改）\ngit revert HEAD        # 创建一个新 commit 来撤销</code></pre><h2>查看历史</h2><pre><code>git log --oneline --graph --all  # 图形化查看分支历史\ngit diff                         # 查看未暂存的更改\ngit diff --staged                # 查看已暂存的更改\ngit show commit-hash             # 查看某次提交的详情</code></pre><p>掌握这些命令基本可以覆盖日常 90% 的场景。遇到更复杂的情况再查文档即可。</p>`}
+];
+function navigate(p,pid){
+document.querySelectorAll(".nav-link").forEach(l=>l.classList.toggle("active",l.dataset.page===p&&!pid));
+document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
+if(p==="post"&&pid){let pt=posts.find(x=>x.id===pid);if(pt){renderPost(pt);document.getElementById("post").classList.add("active")}}
+else{let s=document.getElementById(p);if(s){s.classList.add("active");if(p==="home")renderPostList()}}
+window.scrollTo({top:0,behavior:"smooth"})}
+function renderPostList(){
+let c=document.getElementById("postList");
+c.innerHTML=posts.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(p=>`<article class="post-card" data-id="${p.id}"><h2 class="post-card-title">${p.title}</h2><div class="post-card-meta"><span>${p.date}</span><span>${p.author}</span></div><p class="post-card-excerpt">${p.excerpt}</p><div class="post-card-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></article>`).join("");
+c.querySelectorAll(".post-card").forEach(card=>{card.addEventListener("click",()=>{navigate("post",parseInt(card.dataset.id))})})}
+function renderPost(p){
+document.getElementById("postDetail").innerHTML=`<a href="#home" class="back-link" id="backLink">返回首页</a><h1>${p.title}</h1><div class="post-card-meta"><span>${p.date}</span><span>${p.author}</span></div><div class="post-card-tags" style="margin-bottom:20px">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="post-body">${p.body}</div>`;
+document.getElementById("backLink").addEventListener("click",e=>{e.preventDefault();navigate("home")})}
+document.querySelectorAll(".nav-link").forEach(l=>l.addEventListener("click",e=>{e.preventDefault();navigate(l.dataset.page)}));
+document.querySelector(".site-title").addEventListener("click",e=>{e.preventDefault();navigate("home")});
+window.addEventListener("hashchange",()=>{let h=window.location.hash;if(h.startsWith("#post-"))navigate("post",parseInt(h.replace("#post-","")));else if(h==="#about")navigate("about");else navigate("home")});
+renderPostList();
+</script>
+</body>
+</html>
